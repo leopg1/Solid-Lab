@@ -1,0 +1,51 @@
+---
+interface Props {
+  number: string;
+  label: string;
+  id?: string;
+  as?: 'h2' | 'h3' | 'div';
+}
+const { number, label, id, as: Tag = 'div' } = Astro.props;
+---
+
+<Tag class="section-index" id={id}>
+  <span class="num">{number}</span>
+  <span class="sep" aria-hidden="true">/</span>
+  <span class="lbl">{label}</span>
+</Tag>
+
+<style>
+  .section-index {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-soft-ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .section-index::before {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--color-hairline);
+  }
+
+  .num {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .sep {
+    color: var(--color-hairline);
+  }
+
+  .lbl {
+    color: var(--color-soft-ink);
+  }
+</style>

@@ -1,0 +1,191 @@
+---
+import SectionIndex from "./SectionIndex.astro";
+
+const materials = [
+  { code: "PLA", note: "economic, finisaj curat — pentru piese decorative, prototipuri ușoare, figurine simple." },
+  { code: "PETG", note: "rezistent la șoc și UV — bun pentru piese funcționale, exterior, contact cu apa." },
+  { code: "ABS", note: "rezistent la căldură — ideal pentru piese mecanice, componente sub solicitare." },
+  { code: "TPU", note: "flexibil — pentru garnituri, mânere, componente moi sau care se îndoaie." },
+  { code: "RĂȘINĂ", note: "detaliu fin — pentru figurine miniaturale, piese mici de precizie, machete." },
+];
+
+const leadTimes = [
+  { label: "48H", note: "piese standard, materiale comune, volum mic." },
+  { label: "5–10 ZILE", note: "proiecte complexe, finisaje speciale, volume mai mari." },
+];
+---
+
+<section class="mat" id="materiale" aria-labelledby="mat-title">
+  <div class="mat__inner">
+    <header class="mat__head">
+      <SectionIndex number="04" label="Materiale & termene" />
+      <h2 class="mat__title" id="mat-title">
+        Foaie de capacități.
+      </h2>
+      <p class="mat__intro">
+        Lucrăm cu cinci familii de materiale, alese în funcție de utilitate.
+        Pentru fiecare lucrare primești termen confirmat înainte de a începe.
+      </p>
+    </header>
+
+    <div class="mat__grid">
+      <div class="mat__col">
+        <p class="mono-label mat__col-label">
+          <span class="mat__col-num">A</span>
+          <span>Materiale</span>
+        </p>
+        <ul class="mat__list">
+          {
+            materials.map((m) => (
+              <li class="mat__row">
+                <span class="mat__row-code mono">{m.code}</span>
+                <span class="mat__row-note">{m.note}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="mat__col">
+        <p class="mono-label mat__col-label">
+          <span class="mat__col-num">B</span>
+          <span>Termene</span>
+        </p>
+        <ul class="mat__list">
+          {
+            leadTimes.map((lt) => (
+              <li class="mat__row mat__row--lead">
+                <span class="mat__row-code mono">{lt.label}</span>
+                <span class="mat__row-note">{lt.note}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mat__note mono">
+          → Pentru orice lucrare primești termen confirmat înainte de a începe.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mat {
+    padding-block: clamp(40px, 5vw, 64px);
+    background: var(--color-paper-2);
+    border-top: 1px solid var(--color-hairline);
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .mat__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-inline: clamp(16px, 4vw, 32px);
+  }
+
+  .mat__head {
+    display: grid;
+    gap: 14px;
+    margin-bottom: clamp(20px, 2.5vw, 32px);
+    max-width: 60ch;
+  }
+
+  .mat__title {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 500;
+    color: var(--color-ink-deep);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .mat__intro {
+    color: var(--color-soft-ink);
+    line-height: 1.5;
+    max-width: 56ch;
+  }
+
+  .mat__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(24px, 4vw, 64px);
+    border-top: 1px solid var(--color-hairline);
+    padding-top: 24px;
+  }
+
+  .mat__col-label {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+    color: var(--color-soft-ink);
+  }
+
+  .mat__col-num {
+    font-weight: 600;
+    color: var(--color-ink);
+    border: 1px solid var(--color-hairline);
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--color-paper);
+  }
+
+  .mat__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mat__row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 24px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  .mat__row:last-child {
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .mat__row--lead {
+    grid-template-columns: 110px 1fr;
+  }
+
+  .mat__row-code {
+    font-size: 0.92rem;
+    color: var(--color-ink-deep);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .mat__row-note {
+    color: var(--color-soft-ink);
+    line-height: 1.45;
+    font-size: 0.94rem;
+  }
+
+  .mat__note {
+    margin-top: 20px;
+    color: var(--color-signal-deep);
+    font-size: 0.84rem;
+    letter-spacing: 0.02em;
+  }
+
+  @media (max-width: 800px) {
+    .mat__grid {
+      grid-template-columns: 1fr;
+    }
+    .mat__row {
+      grid-template-columns: 80px 1fr;
+      gap: 16px;
+    }
+    .mat__row--lead {
+      grid-template-columns: 90px 1fr;
+    }
+  }
+</style>

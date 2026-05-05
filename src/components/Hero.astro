@@ -1,0 +1,262 @@
+---
+import SectionIndex from "./SectionIndex.astro";
+import Arrow from "./icons/Arrow.astro";
+
+const wa = import.meta.env.PUBLIC_WHATSAPP_NUMBER;
+const waMsg = encodeURIComponent("Bună ziua, am o cerere de printare 3D...");
+const waHref = `https://wa.me/${wa}?text=${waMsg}`;
+---
+
+<section class="hero" id="top">
+  <div class="hero__inner">
+    <div class="hero__intro">
+      <SectionIndex number="01" label="Un atelier. Două drumuri." />
+
+      <h1 class="hero__title">
+        Imprimăm piese reale,
+        <span class="hero__title-em">în Suceava.</span>
+      </h1>
+
+      <p class="hero__sub">
+        Piese funcționale, prototipuri, figurine personalizate. Trimiți
+        modelul sau ideea — primești oferta în 24 ore.
+      </p>
+
+      <p class="hero__spec mono">
+        <span>PLA</span><span class="dot">·</span>
+        <span>PETG</span><span class="dot">·</span>
+        <span>ABS</span><span class="dot">·</span>
+        <span>TPU</span><span class="dot">·</span>
+        <span>RĂȘINĂ</span>
+        <span class="hero__spec-time"><span class="dot dot--em">—</span> 48H STANDARD</span>
+      </p>
+
+      <div class="hero__cta">
+        <a href="#oferta" class="btn btn--primary">
+          <span>Solicită ofertă</span>
+          <Arrow size={14} />
+        </a>
+        <span class="hero__cta-or">sau</span>
+        <a href={waHref} class="hero__cta-secondary" target="_blank" rel="noopener noreferrer">
+          scrie-ne pe WhatsApp.
+        </a>
+      </div>
+
+      <p class="hero__hint mono">
+        <span class="dot">↓</span>
+        <a href="#galerie">Vezi 10 lucrări recente</a>
+      </p>
+    </div>
+
+    <figure class="hero__shot">
+      <img
+        src="/src/content/gallery/Gemini_Generated_Image_x52humx52humx52h.png"
+        alt="Atelierul SolidLab din Suceava — imprimante 3D, role de filament și obiecte printate pe rafturi, sub semnul SOLID LAB"
+        width="1423"
+        height="704"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <figcaption class="hero__shot-cap mono">
+        <span class="hero__shot-cap-key">A —</span>
+        <span>Atelier · Suceava</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: clamp(48px, 8vw, 88px);
+    padding-bottom: clamp(40px, 5vw, 64px);
+  }
+
+  .hero__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-inline: clamp(16px, 4vw, 32px);
+    display: grid;
+    gap: clamp(28px, 4vw, 48px);
+  }
+
+  .hero__intro {
+    display: grid;
+    gap: clamp(20px, 2.4vw, 32px);
+    max-width: 64ch;
+  }
+
+  .hero__shot {
+    margin: 0;
+    border: 1px solid var(--color-hairline);
+    overflow: hidden;
+    background: oklch(93% 0.006 60);
+    position: relative;
+  }
+
+  .hero__shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1423 / 704;
+    object-fit: cover;
+  }
+
+  .hero__shot-cap {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 8px 14px;
+    background: color-mix(in oklch, var(--color-paper) 88%, transparent);
+    border-top: 1px solid var(--color-hairline);
+    border-right: 1px solid var(--color-hairline);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-soft-ink);
+    display: inline-flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .hero__shot-cap-key {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .hero__title {
+    font-size: clamp(2.6rem, 8vw, 6.4rem);
+    font-weight: 600;
+    line-height: 0.96;
+    letter-spacing: -0.028em;
+    color: var(--color-ink-deep);
+  }
+
+  .hero__title-em {
+    color: var(--color-soft-ink);
+    font-weight: 400;
+  }
+
+  .hero__sub {
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    color: var(--color-ink);
+    max-width: 52ch;
+    line-height: 1.45;
+  }
+
+  .hero__spec {
+    color: var(--color-ink);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+
+  .hero__spec .dot {
+    color: var(--color-hairline);
+    font-weight: 400;
+  }
+  .hero__spec .dot--em {
+    color: var(--color-soft-ink);
+  }
+
+  .hero__spec-time {
+    color: var(--color-signal-deep);
+    margin-left: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero__cta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition: background 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                color 220ms ease,
+                border-color 220ms ease,
+                transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn--primary {
+    background: var(--color-signal);
+    color: oklch(20% 0.02 50);
+    border-color: var(--color-signal);
+  }
+
+  .btn--primary:hover {
+    background: var(--color-signal-deep);
+    color: var(--color-paper);
+    transform: translateY(-1px);
+  }
+
+  .hero__cta-or {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-soft-ink);
+    letter-spacing: 0.04em;
+  }
+
+  .hero__cta-secondary {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--color-ink);
+    border-bottom: 1px solid var(--color-hairline);
+    padding-bottom: 1px;
+    transition: border-color 220ms ease, color 220ms ease;
+  }
+
+  .hero__cta-secondary:hover {
+    border-color: var(--color-ink);
+    color: var(--color-ink-deep);
+  }
+
+  .hero__hint {
+    margin-top: clamp(12px, 2vw, 24px);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-soft-ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero__hint .dot {
+    color: var(--color-signal-deep);
+    font-size: 0.9rem;
+  }
+
+  .hero__hint a {
+    border-bottom: 1px solid var(--color-hairline);
+    padding-bottom: 1px;
+    transition: border-color 200ms ease, color 200ms ease;
+  }
+
+  .hero__hint a:hover {
+    border-color: var(--color-ink);
+    color: var(--color-ink-deep);
+  }
+</style>

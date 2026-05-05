@@ -1,0 +1,248 @@
+---
+import { getCollection } from 'astro:content';
+import SectionIndex from "./SectionIndex.astro";
+
+const items = (await getCollection('gallery'))
+  .filter((entry) => Boolean(entry.data.cover))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const totalLabel = String(items.length).padStart(2, '0');
+---
+
+<section class="gal" id="galerie" aria-labelledby="gal-title">
+  <div class="gal__inner">
+    <header class="gal__head">
+      <SectionIndex number="03" label="Galerie" />
+      <h2 class="gal__title" id="gal-title">
+        Lucrări recente.
+      </h2>
+      <p class="gal__intro">
+        Fiecare obiect printat la SolidLab — piese funcționale și obiecte
+        personalizate, sub aceeași disciplină.
+      </p>
+    </header>
+
+    <div class="gal__bar" aria-label="Filtrul curent">
+      <span class="chip chip--static" aria-current="true">
+        Toate
+        <span class="chip__count mono">{totalLabel}</span>
+      </span>
+    </div>
+
+    <div class="gal__grid">
+      {
+        items.map((item) => {
+          const d = item.data;
+          return (
+            <article
+              class="tile"
+              data-lane={d.lane}
+              data-span={d.span}
+              aria-label={d.altRo}
+            >
+              <div class="tile__visual">
+                <img src={d.cover} alt={d.altRo} loading="lazy" decoding="async" />
+              </div>
+
+              <div class="tile__meta">
+                <h3 class="tile__title">{d.title}</h3>
+                <p class="mono tile__spec">
+                  <span>{d.material}</span>
+                  <span class="tile__dot" aria-hidden="true">·</span>
+                  <span>{d.dimensions}</span>
+                </p>
+                <p class="tile__use">{d.use}</p>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .gal {
+    padding-block: clamp(40px, 5vw, 64px);
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  .gal__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-inline: clamp(16px, 4vw, 32px);
+  }
+
+  .gal__head {
+    display: grid;
+    gap: 14px;
+    margin-bottom: clamp(20px, 2.5vw, 28px);
+    max-width: 60ch;
+  }
+
+  .gal__title {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 500;
+    color: var(--color-ink-deep);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .gal__intro {
+    color: var(--color-soft-ink);
+    line-height: 1.5;
+    max-width: 56ch;
+  }
+
+  .gal__bar {
+    display: flex;
+    margin-bottom: clamp(20px, 2.4vw, 28px);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--color-paper);
+    border: 1px solid var(--color-hairline);
+    color: var(--color-soft-ink);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    user-select: none;
+  }
+
+  .chip--static {
+    border-color: var(--color-signal);
+    color: var(--color-ink-deep);
+    background: var(--color-signal-soft);
+  }
+
+  .chip__count {
+    color: var(--color-signal-deep);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    border-left: 1px solid currentColor;
+    padding-left: 10px;
+    opacity: 0.85;
+  }
+
+  .gal__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(16px, 2vw, 24px);
+  }
+
+  .tile {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-paper);
+    border: 1px solid var(--color-hairline);
+    overflow: hidden;
+    transition: border-color 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tile[data-span="2"] {
+    grid-column: span 8;
+  }
+
+  .tile:hover {
+    border-color: var(--color-soft-ink);
+    transform: translateY(-2px);
+  }
+
+  .tile__visual {
+    aspect-ratio: 3 / 4;
+    background: oklch(94% 0.006 60);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .tile[data-span="2"] .tile__visual {
+    aspect-ratio: 4 / 3;
+  }
+
+  .tile__visual img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .tile__placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 14px;
+    color: var(--color-soft-ink);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    background: oklch(94% 0.006 60);
+  }
+
+  .tile__meta {
+    padding: 16px 18px 18px;
+    display: grid;
+    gap: 6px;
+  }
+
+  .tile__title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-ink-deep);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .tile__spec {
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-soft-ink);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .tile__dot {
+    color: var(--color-hairline);
+  }
+
+  .tile__use {
+    font-size: 0.86rem;
+    color: var(--color-soft-ink);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 880px) {
+    .gal__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .tile,
+    .tile[data-span="2"] {
+      grid-column: span 1;
+    }
+    .tile[data-span="2"] .tile__visual {
+      aspect-ratio: 3 / 4;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .gal__grid {
+      grid-template-columns: 1fr;
+    }
+    .tile,
+    .tile[data-span="2"] {
+      grid-column: span 1;
+    }
+  }
+</style>

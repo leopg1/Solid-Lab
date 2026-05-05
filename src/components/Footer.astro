@@ -1,0 +1,139 @@
+---
+import WhatsApp from "./icons/WhatsApp.astro";
+
+const wa = import.meta.env.PUBLIC_WHATSAPP_NUMBER;
+const waDisplay = import.meta.env.PUBLIC_WHATSAPP_DISPLAY;
+const waMsg = encodeURIComponent("Bună ziua, am o cerere de printare 3D...");
+const waHref = `https://wa.me/${wa}?text=${waMsg}`;
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL;
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <hr class="hairline" />
+  <div class="footer__inner">
+    <div class="footer__col footer__col--brand">
+      <p class="footer__line">SolidLab — atelier de printare 3D, Suceava.</p>
+      <p class="footer__line footer__line--soft">Comenzi pe WhatsApp, livrare în Suceava sau prin curier oriunde în țară.</p>
+    </div>
+
+    <div class="footer__col">
+      <p class="mono-label">Contact</p>
+      <ul class="footer__list">
+        <li>
+          <a class="footer__link" href={waHref} target="_blank" rel="noopener noreferrer">
+            <WhatsApp size={16} />
+            <span class="mono">{waDisplay}</span>
+          </a>
+        </li>
+        <li>
+          <a class="footer__link" href={`mailto:${email}`}>
+            <span class="footer__link-key">email</span>
+            <span class="mono">{email}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <p class="mono-label">Locație</p>
+      <ul class="footer__list">
+        <li><span class="footer__link-key">oraș</span><span class="mono">Suceava, jud. Suceava</span></li>
+        <li><span class="footer__link-key">program</span><span class="mono">L–V · 10:00–18:00</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__legal">
+    <p class="mono">© {year} SolidLab</p>
+    <p class="mono footer__legal-soft">Toate drepturile rezervate.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: 0;
+    padding-bottom: 20px;
+    color: var(--color-ink);
+  }
+
+  .footer__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: clamp(28px, 4vw, 44px) clamp(16px, 4vw, 32px) 24px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+  }
+
+  .footer__col--brand .footer__line {
+    margin: 0;
+    max-width: 32ch;
+    font-size: 0.94rem;
+  }
+
+  .footer__line--soft {
+    color: var(--color-soft-ink);
+    margin-top: 8px !important;
+    font-size: 0.86rem;
+  }
+
+  .footer__list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .footer__list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.84rem;
+  }
+
+  .footer__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-ink);
+    transition: color 200ms ease;
+  }
+
+  .footer__link:hover {
+    color: var(--color-signal-deep);
+  }
+
+  .footer__link-key {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-soft-ink);
+    min-width: 64px;
+    display: inline-block;
+  }
+
+  .footer__legal {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px clamp(16px, 4vw, 32px) 0;
+    display: flex;
+    gap: 12px;
+    font-size: 0.74rem;
+    color: var(--color-soft-ink);
+  }
+
+  .footer__legal-soft {
+    opacity: 0.7;
+  }
+
+  @media (max-width: 800px) {
+    .footer__inner {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>

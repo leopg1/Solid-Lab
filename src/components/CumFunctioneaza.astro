@@ -1,0 +1,131 @@
+---
+import SectionIndex from "./SectionIndex.astro";
+
+const steps = [
+  {
+    n: "01",
+    title: "Trimiți modelul sau ideea.",
+    body: "Un fișier .stl, .step, .obj, sau pur și simplu o descriere și o poză. Răspundem pe WhatsApp sau email.",
+  },
+  {
+    n: "02",
+    title: "Primești oferta în 24 ore.",
+    body: "Cu preț, material recomandat și termen real. Confirmi sau ajustezi înainte de a începe.",
+  },
+  {
+    n: "03",
+    title: "Ridici piesa în Suceava.",
+    body: "Sau o trimitem prin curier oriunde în țară. Plata la ridicare sau în avans, cum preferi.",
+  },
+];
+---
+
+<section class="cum" id="cum" aria-labelledby="cum-title">
+  <div class="cum__inner">
+    <header class="cum__head">
+      <SectionIndex number="02" label="Cum funcționează" />
+      <h2 class="cum__title" id="cum-title">
+        Trei pași până la piesa ta.
+      </h2>
+    </header>
+
+    <ol class="cum__list">
+      {
+        steps.map((step) => (
+          <li class="cum__step">
+            <span class="cum__step-n mono">{step.n}</span>
+            <h3 class="cum__step-title">{step.title}</h3>
+            <p class="cum__step-body">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .cum {
+    padding-block: clamp(40px, 5vw, 64px);
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  .cum__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-inline: clamp(16px, 4vw, 32px);
+  }
+
+  .cum__head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: clamp(24px, 3vw, 36px);
+  }
+
+  .cum__title {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 500;
+    color: var(--color-ink-deep);
+    max-width: 22ch;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .cum__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--color-hairline);
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .cum__step {
+    padding: clamp(24px, 3vw, 36px) clamp(16px, 2.4vw, 32px);
+    display: grid;
+    gap: 14px;
+    border-right: 1px solid var(--color-hairline);
+    align-content: start;
+  }
+
+  .cum__step:last-child {
+    border-right: 0;
+  }
+
+  .cum__step-n {
+    font-size: 0.78rem;
+    color: var(--color-signal-deep);
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  .cum__step-title {
+    font-size: clamp(1.05rem, 1.7vw, 1.2rem);
+    font-weight: 500;
+    color: var(--color-ink-deep);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .cum__step-body {
+    font-size: 0.95rem;
+    color: var(--color-soft-ink);
+    line-height: 1.5;
+    max-width: 36ch;
+  }
+
+  @media (max-width: 760px) {
+    .cum__list {
+      grid-template-columns: 1fr;
+    }
+    .cum__step {
+      border-right: 0;
+      border-bottom: 1px solid var(--color-hairline);
+    }
+    .cum__step:last-child {
+      border-bottom: 0;
+    }
+  }
+</style>

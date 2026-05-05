@@ -1,0 +1,506 @@
+---
+import SectionIndex from "./SectionIndex.astro";
+import Arrow from "./icons/Arrow.astro";
+import WhatsApp from "./icons/WhatsApp.astro";
+
+const wa = import.meta.env.PUBLIC_WHATSAPP_NUMBER;
+const waDisplay = import.meta.env.PUBLIC_WHATSAPP_DISPLAY;
+const waMsg = encodeURIComponent("Bună ziua, am o cerere de printare 3D...");
+const waHref = `https://wa.me/${wa}?text=${waMsg}`;
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL;
+const formspree = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT;
+---
+
+<section class="oferta" id="oferta" aria-labelledby="oferta-title">
+  <div class="oferta__inner">
+    <header class="oferta__head">
+      <SectionIndex number="05" label="Solicită ofertă" />
+      <h2 class="oferta__title" id="oferta-title">
+        Trimite-ne ce ai în minte.
+      </h2>
+      <p class="oferta__intro">
+        Răspundem în 24 ore cu un preț, materialul recomandat și termenul real.
+        Pentru un răspuns mai rapid, scrie-ne direct pe WhatsApp.
+      </p>
+    </header>
+
+    <div class="oferta__grid">
+      <div class="oferta__form-wrap">
+        <form
+          class="form"
+          action={formspree}
+          method="POST"
+          novalidate
+          data-form
+        >
+          <div class="form__field">
+            <label class="form__label" for="nume">
+              <span class="mono-label">A</span>
+              <span class="form__label-text">Nume</span>
+            </label>
+            <input
+              class="form__input"
+              type="text"
+              id="nume"
+              name="nume"
+              required
+              autocomplete="name"
+              placeholder="cum te cheamă?"
+              aria-describedby="nume-error"
+            />
+            <p class="form__error" id="nume-error" role="alert" hidden>
+              Spune-ne cum te cheamă.
+            </p>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="telefon">
+              <span class="mono-label">B</span>
+              <span class="form__label-text">Telefon / WhatsApp</span>
+            </label>
+            <input
+              class="form__input mono"
+              type="tel"
+              id="telefon"
+              name="telefon"
+              required
+              autocomplete="tel"
+              placeholder="+40 7XX XXX XXX"
+              pattern="^(\+40|0)\s?7\d{2}[\s\-]?\d{3}[\s\-]?\d{3}$"
+              aria-describedby="telefon-error"
+            />
+            <p class="form__error" id="telefon-error" role="alert" hidden>
+              Avem nevoie de un număr de telefon ca să îți răspundem.
+            </p>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="descriere">
+              <span class="mono-label">C</span>
+              <span class="form__label-text">Descrierea proiectului</span>
+            </label>
+            <textarea
+              class="form__input form__input--area"
+              id="descriere"
+              name="descriere"
+              required
+              rows="5"
+              placeholder="ce vrei să imprimăm? — material, mărime, cantitate, sau pur și simplu o idee."
+              aria-describedby="descriere-error"
+            ></textarea>
+            <p class="form__error" id="descriere-error" role="alert" hidden>
+              Descrie pe scurt ce ai vrea să imprimăm.
+            </p>
+          </div>
+
+          <p class="form__server-error mono" data-form-server-error hidden>
+            Nu s-a trimis. Scrie-ne pe WhatsApp: <span class="form__server-error-num">{waDisplay}</span>.
+          </p>
+
+          <button class="btn btn--primary form__submit" type="submit" data-form-submit>
+            <span data-form-submit-text>Trimite cererea</span>
+            <Arrow size={14} />
+          </button>
+        </form>
+
+        <div class="form__success" data-form-success hidden role="status">
+          <p class="form__success-line">
+            <span class="mono-label">✓ TRIMIS</span>
+          </p>
+          <p class="form__success-body">
+            Mulțumim. Te contactăm în 24 ore.
+          </p>
+          <p class="form__success-body form__success-body--soft">
+            Pentru un răspuns mai rapid, scrie-ne direct pe WhatsApp:
+            <a class="form__success-link mono" href={waHref} target="_blank" rel="noopener noreferrer">{waDisplay}</a>.
+          </p>
+        </div>
+      </div>
+
+      <aside class="oferta__contact">
+        <p class="mono-label oferta__contact-label">Direct</p>
+        <div class="oferta__contact-list">
+          <a class="oferta__contact-row" href={waHref} target="_blank" rel="noopener noreferrer">
+            <span class="oferta__contact-icon"><WhatsApp size={20} /></span>
+            <span class="oferta__contact-key">WhatsApp</span>
+            <span class="oferta__contact-val mono">{waDisplay}</span>
+          </a>
+          <a class="oferta__contact-row" href={`mailto:${email}`}>
+            <span class="oferta__contact-icon" aria-hidden="true">@</span>
+            <span class="oferta__contact-key">Email</span>
+            <span class="oferta__contact-val mono">{email}</span>
+          </a>
+        </div>
+        <p class="oferta__contact-note">
+          Trimite și fișierul (.stl, .step, .obj, .3mf) sau o poză cu ce ai în minte.
+          Răspundem cu oferta și termenul.
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-form]');
+  const submit = document.querySelector<HTMLButtonElement>('[data-form-submit]');
+  const submitText = document.querySelector<HTMLElement>('[data-form-submit-text]');
+  const success = document.querySelector<HTMLElement>('[data-form-success]');
+  const serverError = document.querySelector<HTMLElement>('[data-form-server-error]');
+
+  if (!form || !submit || !submitText) {
+    // Fall back to default form behaviour if scripts fail.
+  } else {
+    const fields: Array<{ id: string; validate: (v: string) => boolean }> = [
+      { id: 'nume', validate: (v) => v.trim().length > 0 },
+      {
+        id: 'telefon',
+        validate: (v) => /^(\+40|0)\s?7\d{2}[\s\-]?\d{3}[\s\-]?\d{3}$/.test(v.trim()),
+      },
+      { id: 'descriere', validate: (v) => v.trim().length > 0 },
+    ];
+
+    function showError(id: string, show: boolean) {
+      const el = document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null;
+      const err = document.getElementById(`${id}-error`);
+      if (!el || !err) return;
+      err.hidden = !show;
+      el.setAttribute('aria-invalid', show ? 'true' : 'false');
+      if (show) {
+        el.classList.add('form__input--error');
+      } else {
+        el.classList.remove('form__input--error');
+      }
+    }
+
+    function validateField(id: string): boolean {
+      const f = fields.find((f) => f.id === id);
+      if (!f) return true;
+      const el = document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null;
+      if (!el) return true;
+      const ok = f.validate(el.value);
+      showError(id, !ok);
+      return ok;
+    }
+
+    fields.forEach(({ id }) => {
+      const el = document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null;
+      if (!el) return;
+      el.addEventListener('blur', () => validateField(id));
+      el.addEventListener('input', () => {
+        const errEl = document.getElementById(`${id}-error`);
+        if (errEl && !errEl.hidden) showError(id, false);
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (serverError) serverError.hidden = true;
+
+      let ok = true;
+      fields.forEach(({ id }) => {
+        if (!validateField(id)) ok = false;
+      });
+      if (!ok) {
+        const firstErr = form.querySelector<HTMLInputElement>('.form__input--error');
+        firstErr?.focus();
+        return;
+      }
+
+      submit.disabled = true;
+      submit.classList.add('btn--loading');
+      const originalText = submitText.textContent;
+      submitText.textContent = 'SE TRIMITE…';
+
+      try {
+        const data = new FormData(form);
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: data,
+        });
+
+        if (res.ok) {
+          form.hidden = true;
+          if (success) success.hidden = false;
+          success?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          throw new Error(`Server responded ${res.status}`);
+        }
+      } catch (err) {
+        if (serverError) serverError.hidden = false;
+        submit.disabled = false;
+        submit.classList.remove('btn--loading');
+        submitText.textContent = originalText ?? 'Trimite cererea';
+      }
+    });
+  }
+</script>
+
+<style>
+  .oferta {
+    padding-block: clamp(40px, 5vw, 64px);
+  }
+
+  .oferta__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-inline: clamp(16px, 4vw, 32px);
+  }
+
+  .oferta__head {
+    display: grid;
+    gap: 14px;
+    margin-bottom: clamp(24px, 3vw, 36px);
+    max-width: 60ch;
+  }
+
+  .oferta__title {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 500;
+    color: var(--color-ink-deep);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .oferta__intro {
+    color: var(--color-soft-ink);
+    line-height: 1.5;
+    max-width: 60ch;
+  }
+
+  .oferta__grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+
+  /* Form */
+  .form {
+    display: grid;
+    gap: 24px;
+  }
+
+  .form__field {
+    display: grid;
+    gap: 8px;
+  }
+
+  .form__label {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .form__label .mono-label {
+    color: var(--color-ink);
+    border: 1px solid var(--color-hairline);
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--color-paper);
+    font-weight: 600;
+  }
+
+  .form__label-text {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-soft-ink);
+    font-weight: 500;
+  }
+
+  .form__input {
+    appearance: none;
+    width: 100%;
+    background: var(--color-paper);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-xs);
+    padding: 14px 16px;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--color-ink-deep);
+    line-height: 1.4;
+    transition: border-color 200ms ease, background 200ms ease;
+  }
+
+  .form__input::placeholder {
+    color: oklch(60% 0.012 60);
+    font-style: normal;
+  }
+
+  .form__input--area {
+    font-family: var(--font-display);
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .form__input:hover {
+    border-color: var(--color-soft-ink);
+  }
+
+  .form__input:focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+    border-color: var(--color-signal);
+  }
+
+  .form__input--error {
+    border-color: var(--color-warn);
+    background: var(--color-warn-soft);
+  }
+
+  .form__error {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: var(--color-warn);
+    margin: 0;
+  }
+
+  .form__server-error {
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    color: var(--color-warn);
+    background: var(--color-warn-soft);
+    border: 1px solid var(--color-warn);
+    padding: 10px 14px;
+    border-radius: var(--radius-xs);
+  }
+
+  .form__server-error-num {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  .form__submit {
+    justify-self: start;
+    margin-top: 4px;
+  }
+
+  .form__submit:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
+  /* Success */
+  .form__success {
+    display: grid;
+    gap: 12px;
+    padding: clamp(20px, 3vw, 28px);
+    border: 1px solid var(--color-signal);
+    background: var(--color-signal-soft);
+    border-radius: var(--radius-xs);
+  }
+
+  .form__success-line .mono-label {
+    color: var(--color-signal-deep);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .form__success-body {
+    font-size: 1.05rem;
+    color: var(--color-ink-deep);
+    line-height: 1.45;
+    max-width: 48ch;
+  }
+
+  .form__success-body--soft {
+    color: var(--color-soft-ink);
+    font-size: 0.94rem;
+  }
+
+  .form__success-link {
+    color: var(--color-ink-deep);
+    border-bottom: 1px solid var(--color-signal);
+    padding-bottom: 1px;
+  }
+
+  .form__success-link:hover {
+    color: var(--color-signal-deep);
+  }
+
+  /* Contact aside */
+  .oferta__contact {
+    border: 1px solid var(--color-hairline);
+    padding: clamp(20px, 3vw, 28px);
+    display: grid;
+    gap: 20px;
+    align-content: start;
+    background: var(--color-paper);
+  }
+
+  .oferta__contact-label {
+    color: var(--color-soft-ink);
+  }
+
+  .oferta__contact-list {
+    display: grid;
+    gap: 14px;
+  }
+
+  .oferta__contact-row {
+    display: grid;
+    grid-template-columns: 28px auto 1fr;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 12px 0;
+    border-top: 1px solid var(--color-hairline);
+    color: var(--color-ink);
+    transition: color 200ms ease;
+  }
+
+  .oferta__contact-row:hover {
+    color: var(--color-signal-deep);
+  }
+
+  .oferta__contact-row:last-child {
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .oferta__contact-icon {
+    color: var(--color-ink);
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-xs);
+    background: var(--color-paper-2);
+  }
+
+  .oferta__contact-key {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-soft-ink);
+  }
+
+  .oferta__contact-val {
+    font-size: 0.86rem;
+    color: var(--color-ink);
+    text-align: right;
+  }
+
+  .oferta__contact-note {
+    font-size: 0.86rem;
+    color: var(--color-soft-ink);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  @media (max-width: 880px) {
+    .oferta__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
